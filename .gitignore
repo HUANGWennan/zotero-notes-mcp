@@ -1,0 +1,10 @@
+token
+*.sqlite*
+*.lock
+.env*
+.venv/
+node_modules/
+__pycache__/
+*.xpi
+reading-*.json
+.DS_Store
