@@ -1,6 +1,11 @@
 # Zotero Notes MCP
 
-[下载 Zotero 10/11 插件 / Download XPI](../../releases/download/v1.0.3/zotero-notes-mcp-1.0.3.xpi)
+[中文](#chinese) · [English](#english)
+
+<a name="chinese"></a>
+## 中文
+
+[下载 Zotero 10/11 插件 / Download XPI](https://github.com/HUANGWennan/zotero-notes-mcp/releases/download/v1.0.3/zotero-notes-mcp-1.0.3.xpi)
 
 面向个人库的本地 MCP 服务。可以检索笔记、读取大纲、预览修改、跨笔记复制分支、校验 LaTeX 和恢复快照。服务端使用 stdio，插件通过本机 Zotero HTTP 接口核验随机令牌。只连接可信的 MCP 客户端，它能读写个人笔记。提交给模型的内容可能离开电脑。
 
@@ -26,6 +31,33 @@ chmod 600 token
 
 先调用 status，再用测试笔记尝试 get_outline 和 preview_diff。编辑前重新读取 revision，遇版本冲突请刷新。请先备份资料库。重建插件可在 addon 目录执行 `zip -X ../notes.xpi manifest.json bootstrap.js`。
 
-### English
+---
 
-Run the setup above from a clean checkout. Install the XPI in Zotero 10/11 and enable its local HTTP server. Point your stdio client at the virtual environment's Python with -B and the absolute path to server.py. Start with status, then preview changes on a disposable note. The client receives read and write access. Keep the runtime directory private. The local database and snapshots can contain full note content. Semantic search optionally uses local Ollama.
+<a name="english"></a>
+## English
+
+[Download the Zotero 10/11 XPI](https://github.com/HUANGWennan/zotero-notes-mcp/releases/download/v1.0.3/zotero-notes-mcp-1.0.3.xpi)
+
+Search personal notes, read outlines, preview edits, copy branches across notes, validate LaTeX and restore snapshots. The stdio server and local Zotero plugin authenticate with a random token. Use trusted clients only. They can read and write notes, and text shared with a model may leave the device. Keep snapshots, indexes, images and credentials private.
+
+### macOS setup
+
+Install Python 3.10+ and Node.js. Run these commands from the repository root.
+
+```sh
+set -e
+umask 077
+D="$HOME/.local/share/zotero-notes-mcp"
+mkdir -p "$D"
+cp server.py package.json "$D/"
+cd "$D"
+python3 -m venv .venv
+.venv/bin/python -m pip install lxml
+npm install --ignore-scripts
+if [ ! -s token ]; then .venv/bin/python -c 'import secrets;print(secrets.token_urlsafe(48))' > token; fi
+chmod 600 token
+```
+
+Install the XPI from file and enable the local Zotero HTTP server on port 23119. Configure the absolute path to `.venv/bin/python` in the directory above as the stdio command. Pass `-B` and the absolute path to `server.py` as separate arguments. Set `ZNOTES_NODE` to the absolute Node.js executable if needed. Optional semantic indexing uses local Ollama with `bge-m3:latest`. Image backup assumes the default `Zotero/storage` directory.
+
+Back up the library. Run `status`, then `get_outline` and `preview_diff` on a test note. Read the revision before editing and refresh on conflict. Rebuild in `addon` with `zip -X ../notes.xpi manifest.json bootstrap.js`.
