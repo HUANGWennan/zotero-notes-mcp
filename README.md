@@ -1,6 +1,6 @@
 # Zotero Notes MCP
 
-[下载 Zotero 10 插件 / Download XPI](../../releases/download/v1.0.2/zotero-notes-mcp-1.0.2.xpi)
+[下载 Zotero 10/11 插件 / Download XPI](../../releases/download/v1.0.3/zotero-notes-mcp-1.0.3.xpi)
 
 面向个人库的本地 MCP 服务。可以检索笔记、读取大纲、预览修改、跨笔记复制分支、校验 LaTeX 和恢复快照。服务端使用 stdio，插件通过本机 Zotero HTTP 接口核验随机令牌。只连接可信的 MCP 客户端，它能读写个人笔记。提交给模型的内容可能离开电脑。
 
@@ -28,4 +28,4 @@ chmod 600 token
 
 ### English
 
-Run the setup above from a clean checkout. Install the XPI in Zotero 10 and enable its local HTTP server. Point your stdio client at the virtual environment's Python with -B and the absolute path to server.py. Start with status, then preview changes on a disposable note. The client receives read and write access. Keep the runtime directory private. The local database and snapshots can contain full note content. Semantic search optionally uses local Ollama.
+Run the setup above from a clean checkout. Install the XPI in Zotero 10/11 and enable its local HTTP server. Point your stdio client at the virtual environment's Python with -B and the absolute path to server.py. Start with status, then preview changes on a disposable note. The client receives read and write access. Keep the runtime directory private. The local database and snapshots can contain full note content. Semantic search optionally uses local Ollama.
